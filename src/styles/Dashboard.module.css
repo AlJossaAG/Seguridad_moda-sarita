@@ -1,0 +1,331 @@
+/* src/styles/admin/Dashboard.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+/* ─── METRICS ─────────────────────────────────────────────── */
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.metricCard {
+  background: var(--color-surface);
+  padding: 20px 22px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metricCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(236,19,128,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.metricCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.metricIcon {
+  width: 46px;
+  height: 46px;
+  background: rgba(236,19,128,0.1);
+  color: #ec1380;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 1px solid rgba(236,19,128,0.15);
+}
+
+.metricBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.metricTitle {
+  font-size: 0.75rem;
+  opacity: 0.55;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.metricValue {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.metricChange {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #16a34a;
+  background: rgba(22,163,74,0.1);
+  border: 1px solid rgba(22,163,74,0.2);
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── CHART ────────────────────────────────────────────────── */
+
+.chartCard {
+  background: var(--color-surface);
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.chartHeader h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 3px;
+}
+
+.chartHeader p {
+  font-size: 0.78rem;
+  opacity: 0.5;
+}
+
+.chartContainer {
+  margin-top: 20px;
+}
+
+.chart {
+  width: 100%;
+  height: 200px;
+  color: currentColor;
+  display: block;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.chartMonths {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  opacity: 0.45;
+  margin-top: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0 2px;
+}
+
+/* ─── BOTTOM GRID ──────────────────────────────────────────── */
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.sectionCard {
+  background: var(--color-surface);
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+}
+
+.sectionHeader {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border, rgba(0,0,0,0.06));
+}
+
+.sectionHeader h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ─── PRODUCTS ─────────────────────────────────────────────── */
+
+.productList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.productItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border, rgba(0,0,0,0.05));
+  transition: opacity 0.15s ease;
+}
+
+.productItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.productItem:first-child {
+  padding-top: 0;
+}
+
+.productItem:hover {
+  opacity: 0.8;
+}
+
+.productLeft {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.productRank {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  opacity: 0.3;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.productIcon {
+  width: 38px;
+  height: 38px;
+  background: rgba(236,19,128,0.07);
+  border: 1px solid rgba(236,19,128,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ec1380;
+  flex-shrink: 0;
+}
+
+.productName {
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.productMeta {
+  font-size: 0.72rem;
+  opacity: 0.5;
+}
+
+.productRevenue {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ec1380;
+}
+
+/* ─── ACTIVITY ─────────────────────────────────────────────── */
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.activityItem {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border, rgba(0,0,0,0.05));
+}
+
+.activityItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activityItem:first-child {
+  padding-top: 0;
+}
+
+.activityIcon {
+  width: 34px;
+  height: 34px;
+  background: rgba(236,19,128,0.08);
+  border: 1px solid rgba(236,19,128,0.14);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ec1380;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.activityContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.activityTitle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.activityDesc {
+  font-size: 0.75rem;
+  opacity: 0.5;
+  line-height: 1.4;
+}
+
+.activityTime {
+  font-size: 0.68rem;
+  opacity: 0.35;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* ─── RESPONSIVE ───────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .metricsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metricChange {
+    display: none;
+  }
+}

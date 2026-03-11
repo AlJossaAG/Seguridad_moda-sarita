@@ -1,0 +1,576 @@
+/* src/styles/admin/AdminReports.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+.reports {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+/* ─── HEADER ──────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin: 0 0 5px;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--color-text);
+  opacity: 0.45;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ─── SECTION HEADER ─────────────────────────── */
+.sectionHeader {
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionTitle svg {
+  color: #ec1380;
+}
+
+/* ─── REPORT TYPE ─────────────────────────────── */
+.reportTypeSection {
+  background: var(--color-surface);
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+}
+
+.reportTypes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.reportTypeBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reportTypeBtn:hover {
+  background: rgba(236, 19, 128, 0.06);
+  border-color: rgba(236, 19, 128, 0.2);
+  transform: translateY(-2px);
+}
+
+.reportTypeActive {
+  background: #ec1380;
+  border-color: #ec1380;
+  box-shadow: 0 6px 18px rgba(236, 19, 128, 0.3);
+  transform: translateY(-2px);
+}
+
+.reportTypeActive:hover {
+  background: #ec1380;
+  transform: translateY(-2px);
+}
+
+.reportTypeIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.reportTypeBtn:not(.reportTypeActive) .reportTypeIcon {
+  background: rgba(236, 19, 128, 0.08);
+  color: #ec1380;
+}
+
+.reportTypeActive .reportTypeIcon {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+.reportTypeLabel {
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.reportTypeBtn:not(.reportTypeActive) .reportTypeLabel {
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
+.reportTypeActive .reportTypeLabel {
+  color: #fff;
+}
+
+/* ─── FILTERS CARD ───────────────────────────── */
+.filtersCard {
+  background: var(--color-surface);
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.filterLabel {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--color-text);
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.filterLabel svg {
+  color: #ec1380;
+  opacity: 1;
+}
+
+.periodButtons {
+  display: flex;
+  gap: 6px;
+  background: rgba(0,0,0,0.04);
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.periodBtn {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--color-text);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.periodBtn:hover {
+  opacity: 0.85;
+}
+
+.periodActive {
+  background: var(--color-surface);
+  color: #ec1380 !important;
+  opacity: 1 !important;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ─── EXPORT BUTTONS ─────────────────────────── */
+.exportButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.exportBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  background: transparent;
+  color: #ec1380;
+  border: 1px solid rgba(236, 19, 128, 0.3);
+  border-radius: 10px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exportBtn:hover {
+  background: #ec1380;
+  color: #fff;
+  border-color: #ec1380;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(236, 19, 128, 0.3);
+}
+
+/* ─── SUMMARY CARDS ──────────────────────────── */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.summaryCard {
+  background: var(--color-surface);
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+  display: flex;
+  gap: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summaryCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+}
+
+.summaryIcon {
+  width: 46px;
+  height: 46px;
+  background: rgba(236, 19, 128, 0.08);
+  border: 1px solid rgba(236, 19, 128, 0.14);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ec1380;
+}
+
+.summaryContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summaryLabel {
+  font-size: 0.72rem;
+  color: var(--color-text);
+  opacity: 0.5;
+  margin: 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summaryValue {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.summaryChange {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.changePositive {
+  color: #16a34a;
+}
+
+.changeNegative {
+  color: #dc2626;
+}
+
+/* ─── CHART CARD ──────────────────────────────── */
+.chartCard {
+  background: var(--color-surface);
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chartTitle {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chartTitle svg {
+  color: #ec1380;
+}
+
+.chartLegend {
+  display: flex;
+  gap: 16px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--color-text);
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  background: #ec1380;
+  border-radius: 50%;
+}
+
+.chartPlaceholder {
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.03);
+  border-radius: 12px;
+  color: var(--color-text);
+  gap: 10px;
+  border: 1px dashed var(--color-border, rgba(0,0,0,0.1));
+}
+
+.chartPlaceholder svg {
+  color: #ec1380;
+  opacity: 0.35;
+}
+
+.chartPlaceholder p {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+  opacity: 0.5;
+}
+
+.chartHint {
+  font-size: 0.75rem;
+  opacity: 0.35;
+}
+
+/* ─── TABLES GRID ─────────────────────────────── */
+.tablesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+.tableCard {
+  background: var(--color-surface);
+  border-radius: 16px;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07));
+  overflow: hidden;
+}
+
+.tableHeader {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border, rgba(0,0,0,0.06));
+}
+
+.tableTitle {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tableTitle svg {
+  color: #ec1380;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: rgba(236, 19, 128, 0.04);
+}
+
+.table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.68rem;
+  color: #ec1380;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--color-border, rgba(0,0,0,0.05));
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(236, 19, 128, 0.03);
+}
+
+.table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table td {
+  padding: 13px 16px;
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.rankCell {
+  width: 52px;
+  text-align: center;
+}
+
+.rankBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(0,0,0,0.05);
+  color: var(--color-text);
+  opacity: 0.5;
+  border-radius: 8px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.rankTop {
+  background: #ec1380;
+  color: #fff;
+  opacity: 1;
+}
+
+.productCell {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.numberCell {
+  text-align: center;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+}
+
+.moneyCell {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  color: #ec1380;
+  text-align: right;
+}
+
+/* ─── SKELETON ──────────────────────────────── */
+.skeleton {
+  height: 18px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 6px;
+  animation: pulse 1.5s ease-in-out infinite;
+  margin-bottom: 6px;
+}
+
+.skeletonSmall {
+  height: 18px;
+  width: 36px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 6px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.chartSkeleton {
+  height: 280px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 12px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 1200px) {
+  .tablesGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .title { font-size: 1.4rem; }
+  .reportTypes { grid-template-columns: repeat(2, 1fr); }
+  .filtersCard { flex-direction: column; align-items: stretch; }
+  .filterGroup { min-width: auto; }
+  .exportButtons { flex-direction: column; }
+  .exportBtn { width: 100%; justify-content: center; }
+  .summaryGrid { grid-template-columns: 1fr; }
+  .tablesGrid { grid-template-columns: 1fr; }
+  .table { min-width: 480px; }
+}
+
+@media (max-width: 480px) {
+  .reportTypes { grid-template-columns: 1fr; }
+  .periodButtons { flex-direction: column; }
+  .periodBtn { width: 100%; }
+}

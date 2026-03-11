@@ -1,0 +1,315 @@
+/* src/styles/admin/AdminSettings.module.css */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+.root {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.title {
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--color-text) !important;
+}
+
+.alert {
+  border-radius: 10px !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: 0.85rem !important;
+}
+
+/* ─── TABS ───────────────────────────────────── */
+.tabsPaper {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07)) !important;
+  background: var(--color-surface) !important;
+  overflow: hidden;
+  margin-bottom: 0 !important;
+}
+
+.tabs :global(.MuiTab-root) {
+  text-transform: none !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0 !important;
+  color: var(--color-text) !important;
+  opacity: 0.5;
+  padding: 14px 18px !important;
+  transition: opacity 0.2s ease !important;
+  min-height: 52px !important;
+}
+
+.tabs :global(.MuiTab-root:hover) {
+  opacity: 0.8;
+}
+
+.tabs :global(.Mui-selected) {
+  color: #ec1380 !important;
+  opacity: 1 !important;
+}
+
+.tabs :global(.MuiTabs-indicator) {
+  background-color: #ec1380 !important;
+  height: 2px !important;
+}
+
+/* ─── SECTION HEADER ─────────────────────────── */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sectionTitle {
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--color-text) !important;
+}
+
+/* ─── BUTTONS ────────────────────────────────── */
+.primaryBtn {
+  background: #ec1380 !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  padding: 8px 18px !important;
+  box-shadow: 0 3px 10px rgba(236, 19, 128, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+.primaryBtn:hover {
+  background: #c2185b !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(236, 19, 128, 0.38) !important;
+}
+
+.outlinedPinkBtn {
+  border-color: rgba(236, 19, 128, 0.3) !important;
+  color: #ec1380 !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  transition: all 0.15s ease !important;
+}
+
+.outlinedPinkBtn:hover {
+  border-color: #ec1380 !important;
+  background: rgba(236, 19, 128, 0.05) !important;
+}
+
+.btnGhost {
+  font-family: 'Instrument Sans', sans-serif !important;
+  color: var(--color-text) !important;
+  opacity: 0.45;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+}
+
+.btnGhost:hover {
+  opacity: 0.75;
+}
+
+/* ─── PAPER / TABLE ──────────────────────────── */
+.paper {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07)) !important;
+  background: var(--color-surface) !important;
+  overflow: hidden;
+}
+
+.tableHeadRow {
+  background: rgba(236, 19, 128, 0.04) !important;
+}
+
+.th {
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: #ec1380 !important;
+  padding: 11px 16px !important;
+}
+
+.tableRowHover:hover {
+  background: rgba(236, 19, 128, 0.03) !important;
+}
+
+.rowFlex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── CHIPS ──────────────────────────────────── */
+.chipOk {
+  background: rgba(22, 163, 74, 0.1) !important;
+  color: #16a34a !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border-radius: 20px !important;
+  height: 22px !important;
+}
+
+.chipBad {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: #dc2626 !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border-radius: 20px !important;
+  height: 22px !important;
+}
+
+.chipSystem {
+  background: rgba(236, 19, 128, 0.08) !important;
+  color: #ec1380 !important;
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  border-radius: 20px !important;
+  height: 20px !important;
+}
+
+/* ─── ICON BUTTONS ───────────────────────────── */
+.iconPink {
+  color: #ec1380 !important;
+  border-radius: 8px !important;
+}
+
+.iconPink:hover {
+  background: rgba(236, 19, 128, 0.08) !important;
+}
+
+.iconRed {
+  color: #dc2626 !important;
+  border-radius: 8px !important;
+}
+
+.iconRed:hover {
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+
+.iconGreen {
+  color: #16a34a !important;
+  border-radius: 8px !important;
+}
+
+.iconGreen:hover {
+  background: rgba(22, 163, 74, 0.08) !important;
+}
+
+/* ─── CARD (payment methods) ─────────────────── */
+.card {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07)) !important;
+  background: var(--color-surface) !important;
+  transition: box-shadow 0.2s ease !important;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07) !important;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ─── PAPER PADDED (store tab) ───────────────── */
+.paperPadded {
+  padding: 22px !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.07)) !important;
+  background: var(--color-surface) !important;
+}
+
+.paperTitlePink {
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #ec1380 !important;
+  margin-bottom: 14px !important;
+}
+
+/* ─── DIALOG ──────────────────────────────────── */
+.dialogTitle {
+  background: rgba(236, 19, 128, 0.06) !important;
+  border-bottom: 1px solid rgba(236, 19, 128, 0.12) !important;
+  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #ec1380 !important;
+  padding: 18px 24px !important;
+}
+
+/* ─── PERMISSIONS BOX ────────────────────────── */
+.permsBox {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.08));
+  border-radius: 10px;
+  padding: 14px;
+  background: rgba(0,0,0,0.02);
+}
+
+.permsBox::-webkit-scrollbar {
+  width: 4px;
+}
+
+.permsBox::-webkit-scrollbar-thumb {
+  background: rgba(236, 19, 128, 0.2);
+  border-radius: 10px;
+}
+
+/* ─── NOTES / BANNERS ────────────────────────── */
+.systemNote {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgba(236, 19, 128, 0.06);
+  border: 1px solid rgba(236, 19, 128, 0.12);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
+.sensitiveBox {
+  padding: 12px 14px;
+  background: rgba(234, 88, 12, 0.06);
+  border: 1px solid rgba(234, 88, 12, 0.15);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  color: var(--color-text);
+}
